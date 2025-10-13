@@ -8,7 +8,7 @@ const ParticleBackground = () => {
     const ctx = canvas.getContext('2d');
     let animationFrameId;
 
-    // Set canvas size
+  
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -17,7 +17,6 @@ const ParticleBackground = () => {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    // Particles configuration
     const particles = [];
     const particleCount = 100;
 
@@ -49,22 +48,19 @@ const ParticleBackground = () => {
       }
     }
 
-    // Create particles
+  
     for (let i = 0; i < particleCount; i++) {
       particles.push(new Particle());
     }
 
-    // Animation loop
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
-      // Update and draw particles
       particles.forEach(particle => {
         particle.update();
         particle.draw();
       });
 
-      // Draw connections
       ctx.strokeStyle = 'rgba(100, 200, 255, 0.1)';
       ctx.lineWidth = 1;
       

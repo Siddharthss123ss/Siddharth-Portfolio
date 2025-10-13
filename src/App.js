@@ -7,7 +7,6 @@ import Projects from './components/Projects';
 import Contact from './components/Contact';
 import ParticleBackground from './components/ParticleBackground';
 
-// Cursor Component - Directly in App.js
 const Cursor = () => {
   useEffect(() => {
     const cursor = document.querySelector('.cursor');
@@ -35,7 +34,6 @@ const Cursor = () => {
       cursorFollower.style.transform = 'scale(1)';
     };
     
-    // Hover effects for interactive elements
     const handleMouseEnter = () => {
       cursor.style.transform = 'scale(1.5)';
       cursor.style.background = 'var(--neon)';
@@ -54,7 +52,6 @@ const Cursor = () => {
     document.addEventListener('mousedown', handleMouseDown);
     document.addEventListener('mouseup', handleMouseUp);
     
-    // Add hover effects to interactive elements
     const interactiveElements = document.querySelectorAll('button, a, .card, .project-card, .skill-card, .about-card');
     interactiveElements.forEach(el => {
       el.addEventListener('mouseenter', handleMouseEnter);

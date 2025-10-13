@@ -8,7 +8,6 @@ const Hero = () => {
     const textElement = textRef.current;
     const subtitleElement = subtitleRef.current;
 
-    // Typewriter effect
     const texts = ['Full Stack Developer', 'Problem Solver', 'Cricket Player'];
     let textIndex = 0;
     let charIndex = 0;
@@ -39,7 +38,7 @@ const Hero = () => {
 
     typeEffect();
 
-    // Floating animation for main text
+  
     textElement.style.animation = 'float 3s ease-in-out infinite';
   }, []);
 
