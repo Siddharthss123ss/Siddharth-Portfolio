@@ -1,92 +1,78 @@
-import React, { useEffect, useRef } from 'react';
+'use client';
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Award } from 'lucide-react';
+import { education, additionalHighlights } from '../data/portfolioData';
+import { SpotlightCard } from './MotionPrimitives';
 
 const About = () => {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-in');
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="about" className="about-section" ref={sectionRef}>
+    <section id="about" className="section section-alt">
       <div className="container">
-        <div className="about-content">
-          <div className="about-text">
-            <h2 className="section-title">
-              About <span className="gradient-text">Me</span>
-            </h2>
-            
-            <div className="about-grid">
-              <div className="about-card">
-                <div className="card-icon">🎓</div>
-                <h3>Education</h3>
-                <p>
-                  <strong>BCA</strong> - Makhanlal Chaturvedi University<br/>
-                  <strong>MCA</strong> - UIT RGPV Bhopal (Pursuing)
-                </p>
-              </div>
-              
-              <div className="about-card">
-                <div className="card-icon">💻</div>
-                <h3>Developer</h3>
-                <p>
-                  Full Stack Developer with expertise in MERN stack, 
-                  building scalable web applications with modern technologies.
-                </p>
-              </div>
-              
-              <div className="about-card">
-                <div className="card-icon">🏏</div>
-                <h3>Cricket Player</h3>
-                <p>
-                  Represented Madhya Pradesh in Under-15 & Under-19 categories. 
-                  Captain of University Cricket Team.
-                </p>
-              </div>
-              
-              <div className="about-card">
-                <div className="card-icon">🚀</div>
-                <h3>Achievements</h3>
-                <p>
-                  200+ DSA Problems Solved<br/>
-                  100+ LeetCode Problems<br/>
-                  Multiple Real-world Projects
-                </p>
-              </div>
-            </div>
-            
-            <div className="about-description">
-              <p>
-                I'm a passionate Full Stack Developer and problem solver with a strong foundation 
-                in computer science fundamentals. When I'm not coding, you'll find me leading 
-                cricket teams to victory or solving challenging DSA problems.
-              </p>
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55 }}
+        >
+          <span className="section-eyebrow">04 / CREDENTIALS &amp; LEADERSHIP</span>
+          <h2 className="section-title">Education, Problem Solving &amp; Team Leadership</h2>
+          <p className="section-subtitle">
+            Strong academic grounding in computer applications paired with algorithmic discipline
+            and university-level team captaincy.
+          </p>
+        </motion.div>
+
+        <div className="credentials-grid">
+          <div className="credentials-column">
+            <h3 className="column-heading">Academic Background</h3>
+            <div className="edu-list">
+              {education.map((edu, idx) => (
+                <motion.div
+                  key={edu.degree}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.1 }}
+                >
+                  <SpotlightCard className="edu-card">
+                    <div className="edu-top">
+                      <span className="edu-year-pill">{edu.year}</span>
+                    </div>
+                    <h4 className="edu-degree">{edu.degree}</h4>
+                    <p className="edu-institution">{edu.institution}</p>
+                    <p className="edu-detail">{edu.detail}</p>
+                  </SpotlightCard>
+                </motion.div>
+              ))}
             </div>
           </div>
-          
-          <div className="about-visual">
-            <div className="floating-orb orb-1"></div>
-            <div className="floating-orb orb-2"></div>
-            <div className="visual-card">
-              <div className="visual-content">
-                <h4>Code + Cricket = 🎯</h4>
-                <p>Balancing tech passion with sports excellence</p>
-              </div>
+
+          <div className="credentials-column">
+            <h3 className="column-heading">Additional Highlights</h3>
+            <div className="edu-list">
+              {additionalHighlights.map((item, idx) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: 0.12 + idx * 0.1 }}
+                >
+                  <SpotlightCard className="highlight-card">
+                    <div className="highlight-top">
+                      <span className="highlight-icon">
+                        <Award size={18} />
+                      </span>
+                      <span className="highlight-platform">{item.platform}</span>
+                    </div>
+                    <h4 className="edu-degree">{item.title}</h4>
+                    <p className="edu-detail">{item.description}</p>
+                  </SpotlightCard>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>

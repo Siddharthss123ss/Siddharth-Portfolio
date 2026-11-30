@@ -1,93 +1,32 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import './App.css';
+import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
+import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import About from './components/About';
 import Contact from './components/Contact';
-import ParticleBackground from './components/ParticleBackground';
-
-const Cursor = () => {
-  useEffect(() => {
-    const cursor = document.querySelector('.cursor');
-    const cursorFollower = document.querySelector('.cursor-follower');
-    
-    if (!cursor || !cursorFollower) return;
-    
-    const handleMouseMove = (e) => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-      
-      setTimeout(() => {
-        cursorFollower.style.left = e.clientX + 'px';
-        cursorFollower.style.top = e.clientY + 'px';
-      }, 100);
-    };
-    
-    const handleMouseDown = () => {
-      cursor.style.transform = 'scale(0.5)';
-      cursorFollower.style.transform = 'scale(1.5)';
-    };
-    
-    const handleMouseUp = () => {
-      cursor.style.transform = 'scale(1)';
-      cursorFollower.style.transform = 'scale(1)';
-    };
-    
-    const handleMouseEnter = () => {
-      cursor.style.transform = 'scale(1.5)';
-      cursor.style.background = 'var(--neon)';
-      cursorFollower.style.transform = 'scale(2)';
-      cursorFollower.style.borderColor = 'var(--neon)';
-    };
-    
-    const handleMouseLeave = () => {
-      cursor.style.transform = 'scale(1)';
-      cursor.style.background = 'transparent';
-      cursorFollower.style.transform = 'scale(1)';
-      cursorFollower.style.borderColor = 'var(--primary)';
-    };
-    
-    document.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mousedown', handleMouseDown);
-    document.addEventListener('mouseup', handleMouseUp);
-    
-    const interactiveElements = document.querySelectorAll('button, a, .card, .project-card, .skill-card, .about-card');
-    interactiveElements.forEach(el => {
-      el.addEventListener('mouseenter', handleMouseEnter);
-      el.addEventListener('mouseleave', handleMouseLeave);
-    });
-    
-    return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mousedown', handleMouseDown);
-      document.removeEventListener('mouseup', handleMouseUp);
-      
-      interactiveElements.forEach(el => {
-        el.removeEventListener('mouseenter', handleMouseEnter);
-        el.removeEventListener('mouseleave', handleMouseLeave);
-      });
-    };
-  }, []);
-
-  return (
-    <>
-      <div className="cursor"></div>
-      <div className="cursor-follower"></div>
-    </>
-  );
-};
+import Footer from './components/Footer';
+import ResumeModal from './components/ResumeModal';
 
 function App() {
+  const [resumeOpen, setResumeOpen] = useState(false);
+
   return (
     <div className="App">
-      <Cursor />
-      <ParticleBackground />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
+      <div className="infra-grid-bg" aria-hidden="true" />
+      <Navbar onOpenResume={() => setResumeOpen(true)} />
+      <main>
+        <Hero onOpenResume={() => setResumeOpen(true)} />
+        <Experience />
+        <Skills />
+        <Projects />
+        <About />
+        <Contact />
+      </main>
+      <Footer onOpenResume={() => setResumeOpen(true)} />
+      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }
